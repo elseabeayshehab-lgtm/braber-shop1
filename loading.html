@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Barber Shop Loading</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: #0d0d0d;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      overflow: hidden;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .loader {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 25px;
+      animation: fadeOut 1s ease-in-out forwards;
+      animation-delay: 5s;
+    }
+
+    /* 3D Barber Pole Animation */
+    .pole {
+      width: 80px;
+      height: 250px;
+      border-radius: 40px;
+      background: repeating-linear-gradient(
+        45deg,
+        #ff0000 0 20px,
+        white 20px 40px,
+        #0033ff 40px 60px,
+        white 60px 80px
+      );
+      animation: spinPole 2s linear infinite;
+      box-shadow: 0 0 25px rgba(255,255,255,0.6), 0 0 45px rgba(255,0,0,0.4);
+    }
+
+    @keyframes spinPole {
+      0% { transform: rotateY(0deg); }
+      100% { transform: rotateY(360deg); }
+    }
+
+    .title {
+      color: white;
+      font-size: 32px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      animation: fadePulse 1.5s infinite;
+    }
+
+    @keyframes fadePulse {
+      0% { opacity: 0.2; }
+      50% { opacity: 1; }
+      100% { opacity: 0.2; }
+    }
+
+    @keyframes fadeOut {
+      to { opacity: 0; visibility: hidden; }
+    }
+
+    /* Main Website */
+    .website {
+      display: none;
+      opacity: 0;
+      transition: 1s;
+      text-align: center;
+      color: white;
+      font-size: 40px;
+    }
+  </style>
+</head>
+<body>
+ 
+  <div class="loader" id="loader">
+    <div class="pole"></div>
+    <div class="title">Preparing Your Fresh Cut...</div>
+  </div>
+
+  <div class="website" id="website">
+    💈 Welcome to the Barber Shop!
+  </div>
+
+  <script>
+    setTimeout(() => {
+      document.getElementById('loader').style.display = 'none';
+      const site = document.getElementById('website');
+      site.style.display = 'block';
+      setTimeout(() => site.style.opacity = 1, 50);
+            window.location.href = "index.html"; // Change to your actual register/login page filename
+    }, 5500);
+  </script>
+
+</body>
+</html>

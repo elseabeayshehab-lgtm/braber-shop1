@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MarketPlace — Login/Register</title>
+<!-- Favicon for login/user -->
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='20' r='12' fill='%233498db'/%3E%3Cpath d='M16 52c0-8.837 7.163-16 16-16s16 7.163 16 16H16z' fill='%233498db'/%3E%3C/svg%3E">
+
+<style>
+  /* --- Reset & Body --- */
+  * { 
+    box-sizing: border-box;
+     margin:0;
+      padding:0;
+     }
+  body {
+    font-family: Arial, sans-serif;
+    background: #0b0b0c;
+    color: #f7f7f8;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+  }
+
+  /* --- Container --- */
+  .auth-container {
+    background: #121214;
+    border-radius: 16px;
+    padding: 2rem;
+    width: 350px;
+    max-width: 90vw;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+  }
+
+  h2 {
+    text-align: center;
+    margin-bottom: 1rem;
+    color: #3498db;
+  }
+
+  /* --- Forms --- */
+  form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  input {
+    padding: 0.8rem 1rem;
+    border-radius: 12px;
+    border: 1px solid #2a2a2e;
+    background: #1e1e1e;
+    color: #f7f7f8;
+    font-size: 1rem;
+  }
+
+  input:focus {
+    border-color: #3498db;
+    outline: none;
+  }
+
+  button {
+    padding: 0.9rem;
+    border-radius: 12px;
+    border: none;
+    background: #3498db;
+    color: #fff;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  button:hover {
+    background: #2a80c4;
+  }
+
+  .toggle-link {
+    text-align: center;
+    color: #3498db;
+    cursor: pointer;
+    font-size: 0.9rem;
+  }
+
+  .hidden { display: none; }
+
+  /* Responsive */
+  @media(max-width: 400px){
+    .auth-container {
+      width: 90%;
+      padding: 1.5rem;
+    }
+    input { font-size: 0.95rem; }
+  }
+
+  .success-msg {
+    text-align: center;
+    color: #2ecc71;
+    font-weight: bold;
+    margin-top: 0.5rem;
+  }
+
+  .error-msg {
+    text-align: center;
+    color: #e74c3c;
+    font-weight: bold;
+    margin-top: 0.5rem;
+  }
+
+</style>
+</head>
+<body>
+
+<div class="auth-container">
+  <!-- Register Form -->
+  <form id="registerForm">
+    <h2>Register <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 64 64">
+  <!-- Store roof -->
+  <polygon points="8,24 32,4 56,24" fill="#3498db"/>
+  <!-- Store body -->
+  <rect x="12" y="24" width="40" height="32" fill="#3498db"/>
+  <!-- Door -->
+  <rect x="28" y="36" width="8" height="20" fill="#ffffff"/>
+</svg>
+</h2>
+    <input type="text" id="regName" placeholder="Full Name" required>
+    <input type="email" id="regEmail" placeholder="Email" required>
+    <input type="password" id="regPass" placeholder="Password" required>
+    <button type="submit">Register</button>
+    <p class="toggle-link" id="toLogin">Already have an account? Login</p>
+    <p class="success-msg hidden" id="regSuccess"></p>
+  </form>
+
+  <!-- Login Form -->
+  <form id="loginForm" class="hidden">
+    <h2>Login <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 64 64">
+  <!-- Cart body -->
+  <rect x="8" y="16" width="48" height="32" fill="#3498db" rx="4"/>
+  <!-- Wheels -->
+  <circle cx="20" cy="52" r="4" fill="#2c3e50"/>
+  <circle cx="44" cy="52" r="4" fill="#2c3e50"/>
+  <!-- Handle -->
+  <line x1="8" y1="16" x2="4" y2="8" stroke="#3498db" stroke-width="4"/>
+</svg>
+</h2>
+    <input type="email" id="logEmail" placeholder="Email" required>
+    <input type="password" id="logPass" placeholder="Password" required>
+    <button type="submit">Login</button>
+    <p class="toggle-link" id="toRegister">Don't have an account? Register</p>
+    <p class="error-msg hidden" id="logError"></p>
+  </form>
+</div>
+
+<script>
+  // Elements
+  const registerForm = document.getElementById('registerForm');
+  const loginForm = document.getElementById('loginForm');
+  const toLogin = document.getElementById('toLogin');
+  const toRegister = document.getElementById('toRegister');
+  const regSuccess = document.getElementById('regSuccess');
+  const logError = document.getElementById('logError');
+
+  // Toggle Forms
+  toLogin.addEventListener('click', () => {
+    registerForm.classList.add('hidden');
+    loginForm.classList.remove('hidden');
+  });
+  toRegister.addEventListener('click', () => {
+    loginForm.classList.add('hidden');
+    registerForm.classList.remove('hidden');
+  });
+
+  // --- Registration ---
+  registerForm.addEventListener('submit', e => {
+    e.preventDefault();
+    const name = document.getElementById('regName').value.trim();
+    const email = document.getElementById('regEmail').value.trim();
+    const password = document.getElementById('regPass').value.trim();
+
+    if(!name || !email || !password) return;
+
+    // Save user in localStorage
+    localStorage.setItem('user', JSON.stringify({name, email, password}));
+
+    // Show success and auto-switch to login
+    regSuccess.textContent = `Welcome ${name}! Redirecting to login...`;
+    regSuccess.classList.remove('hidden');
+
+    setTimeout(() => {
+      registerForm.classList.add('hidden');
+      loginForm.classList.remove('hidden');
+
+      // Auto-fill login form
+      document.getElementById('logEmail').value = email;
+      document.getElementById('logPass').value = password;
+
+      regSuccess.classList.add('hidden');
+    }, 1500);
+  });
+
+  // --- Login ---
+  loginForm.addEventListener('submit', e => {
+    e.preventDefault();
+    const email = document.getElementById('logEmail').value.trim();
+    const password = document.getElementById('logPass').value.trim();
+
+    const storedUser = JSON.parse(localStorage.getItem('user'));
+
+    if(storedUser && storedUser.email === email && storedUser.password === password){
+      logError.classList.add('hidden');
+      // Redirect to website
+      window.location.href = 'index.html'; // change to your main website
+    } else {
+      logError.textContent = 'Invalid email or password.';
+      logError.classList.remove('hidden');
+    }
+  });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MarketPlace Loading</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='28' stroke='%233498db' stroke-width='6' fill='none'/%3E%3Ccircle cx='32' cy='32' r='12' fill='%233498db'/%3E%3C/svg%3E">
+
+<style>
+  /* Fullscreen Loader */
+  body, html {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    background-color: #0b0b0c; /* dark background */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    font-family: sans-serif;
+  }
+
+  #loader {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    animation: fadeIn 0.5s ease forwards;
+  }
+
+  /* Logo Rotation */
+  #logo {
+    width: 100px;
+    height: 100px;
+    background: url('https://images.unsplash.com/photo-1504754524776-8f4f37790ca0?q=80&w=512&auto=format&fit=crop') no-repeat center/cover;
+    border-radius: 20px;
+    animation: rotate 2s linear infinite;
+  }
+h2 {
+    color: white;
+}
+  @keyframes rotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  /* Fade out */
+  .fade-out {
+    animation: fadeOut 1s ease forwards;
+  }
+
+  @keyframes fadeOut {
+    to { opacity: 0; visibility: hidden; }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  /* Optional text */
+  #loader p {
+    margin-top: 1rem;
+    color: #3498db;
+    font-weight: bold;
+    letter-spacing: 1px;
+  }
+</style>
+</head>
+<body>
+
+<div id="loader">
+  <div id="logo"></div>
+  <p>Loading Market Place...</p>
+  <h2>the Shopping you want</h2>
+</div>
+
+<script>
+  // After 4 seconds, fade out loader and redirect
+  setTimeout(() => {
+    const loader = document.getElementById('loader');
+    loader.classList.add('fade-out');
+    // Redirect to main website after fade
+    setTimeout(() => {
+      window.location.href = 'login.html'; // change to your main website URL
+    }, 1000); // match fade-out duration
+  }, 4000);
+</script>
+
+</body>
+</html>

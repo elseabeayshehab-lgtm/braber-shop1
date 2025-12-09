@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NovaMarket — Electronics & Gadgets</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='24' fill='%233498db'/%3E%3Cpath d='M40 36h48l-6 48H46l-6-48z' stroke='%23fff' stroke-width='8' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='52' cy='100' r='6' fill='%23fff'/%3E%3Ccircle cx='76' cy='100' r='6' fill='%23fff'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="style.css">
+<meta name="description" content="NovaMarket — a demo electronics marketplace. Browse products, add to cart, and checkout (demo)." />
+</head>
+<body>
+  <!-- Navigation -->
+  <header class="nav" role="banner">
+    <div class="container nav-inner">
+      <a href="#home" class="brand" aria-label="Go to home">
+        <span class="logo" aria-hidden="true">🛒</span>
+        <strong>NovaMarket</strong>
+        <span class="tag">Est. 2025</span>
+      </a>
+
+      <nav class="menu" aria-label="Primary">
+        <a href="#about" title="About">About</a>
+        <a href="#menu" title="Products">Products</a>
+        <a href="#specials" title="Deals">Deals</a>
+        <a href="#gallery" title="Gallery">Gallery</a>
+        <a href="#reservations" title="Checkout">Checkout</a>
+        <a href="#contact" title="Contact">Contact</a>
+      </nav>
+
+      <div class="nav-cta">
+        <button id="themeToggle" class="btn secondary" title="Toggle theme" aria-label="Toggle light/dark">🌓</button>
+        <button id="openCart" class="btn" aria-haspopup="dialog" aria-controls="cartDrawer">View Cart</button>
+        <button id="openMenu" class="hamburger" aria-label="Open menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section id="home" class="hero" role="region" aria-label="Hero">
+    <div class="container inner">
+      <span class="tag">Featured • Reliable • Fast</span>
+      <h1>Modern gadgets and accessories — curated for you</h1>
+      <p>Explore a selection of electronics and accessories chosen for quality and value. Add items to your cart and checkout quickly — this demo shows core marketplace interactions.</p>
+      <div class="actions">
+        <a class="btn" href="#menu">Browse Products</a>
+        <a class="btn secondary" href="#specials">See Deals</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about" class="section">
+    <div class="container grid grid-2 about">
+      <div>
+        <h2>About NovaMarket</h2>
+        <p class="sub">Curated electronics, delivered with care.</p>
+        <p>NovaMarket is a demo marketplace focused on presenting a clean product browsing experience. This page shows product listings, filters, quick view, cart, and checkout simulation — perfect for prototyping modern storefronts.</p>
+
+        <div class="grid grid-3" style="margin-top:1rem">
+          <div class="card" style="padding:1rem;">
+            <strong>Curator</strong>
+            <p class="sub">Product Team</p>
+          </div>
+          <div class="card" style="padding:1rem;">
+            <strong>Location</strong>
+            <p class="sub">Remote / Demo</p>
+          </div>
+          <div class="card" style="padding:1rem;">
+            <strong>Support</strong>
+            <p class="sub">Mon–Fri 09:00–18:00</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="photo">
+        <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?q=80&w=2069&auto=format&fit=crop" alt="Gadgets showcase" />
+      </div>
+    </div>
+  </section>
+
+  <!-- Products (Menu) -->
+  <section id="menu" class="section">
+    <div class="container">
+      <h2>Products</h2>
+      <p class="sub">Search, filter, and add products to your cart.</p>
+
+      <div class="toolbar">
+        <input id="search" type="search" placeholder="Search products… (e.g., headphones, drone)" aria-label="Search products" />
+        <div class="filter" role="tablist" aria-label="Categories">
+          <button class="chip active" data-cat="all" role="tab" aria-selected="true">All</button>
+          <button class="chip" data-cat="electronics" role="tab">Electronics</button>
+          <button class="chip" data-cat="audio" role="tab">Audio</button>
+          <button class="chip" data-cat="home" role="tab">Home</button>
+          <button class="chip" data-cat="wearables" role="tab">Wearables</button>
+          <button class="chip" data-cat="toys" role="tab">Drones & Toys</button>
+          <button class="chip" data-cat="accessories" role="tab">Accessories</button>
+        </div>
+      </div>
+
+      <div id="menuGrid" class="grid grid-3"></div>
+    </div>
+  </section>
+
+  <!-- Deals / Specials -->
+  <section id="specials" class="section">
+    <div class="container">
+      <h2>Featured Deals</h2>
+      <p class="sub">Limited-time offers and promotions.</p>
+      <div class="grid grid-3 specials" id="specialsGrid"></div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="section testimonials">
+    <div class="container">
+      <h2>Customer reviews</h2>
+      <p class="sub">What shoppers are saying</p>
+      <div class="carousel" id="testimonials"></div>
+    </div>
+  </section>
+
+  <!-- Gallery -->
+  <section id="gallery" class="section">
+    <div class="container">
+      <h2>Gallery</h2>
+      <p class="sub">Product photos and lifestyle shots.</p>
+      <div class="masonry" id="galleryGrid"></div>
+    </div>
+  </section>
+
+  <!-- Checkout (was Reservations) -->
+  <section id="reservations" class="section">
+    <div class="container">
+      <h2>Checkout</h2>
+      <p class="sub">Enter your details to complete the demo checkout (no real payment).</p>
+
+      <form id="checkoutForm" class="card" style="padding:1rem;">
+        <div class="row three">
+          <div class="field">
+            <label for="cname">Full name</label>
+            <input type="text" id="cname" required />
+          </div>
+          <div class="field">
+            <label for="address">Address</label>
+            <input type="text" id="address" required />
+          </div>
+          <div class="field">
+            <label for="city">City</label>
+            <input type="text" id="city" required />
+          </div>
+        </div>
+
+        <div class="row" style="margin-top:.6rem;">
+          <div class="field">
+            <label for="postal">Postal code</label>
+            <input type="text" id="postal" required />
+          </div>
+          <div class="field">
+            <label for="phone">Phone</label>
+            <input type="tel" id="phone" placeholder="Mobile number" required pattern="^[0-9+\-()\s]{6,}$" />
+          </div>
+        </div>
+
+        <div class="field" style="margin-top:.6rem;">
+          <label for="notes">Notes (optional)</label>
+          <textarea id="notes" rows="3" placeholder="Delivery notes, instructions…"></textarea>
+        </div>
+
+        <div style="display:flex; gap:.6rem; align-items:center; justify-content:space-between; margin-top:.8rem;">
+          <label style="display:flex; align-items:center; gap:.4rem;">
+            <input type="checkbox" id="newsletter" />
+            Subscribe to product updates
+          </label>
+          <button class="btn" type="submit">Place Order (demo)</button>
+        </div>
+
+        <p id="resStatus" class="sub hidden" role="status" aria-live="polite" style="margin-top:.6rem"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- Contact / Map -->
+  <section id="contact" class="section">
+    <div class="container grid grid-2">
+      <div>
+        <h2>Contact & Support</h2>
+        <p class="sub">We'd love to help — demo support info below.</p>
+        <div class="card" style="padding:1rem;">
+          <p><strong>Address:</strong> 500 Demo Ave, Example City</p>
+          <p><strong>Phone:</strong> (555) 123-4567</p>
+          <p><strong>Email:</strong> support@novamarket.example</p>
+          <div style="height: 320px; border-radius: 16px; overflow:hidden; border:1px solid var(--muted); margin-top:.6rem;">
+            <!-- Map placeholder -->
+            <iframe title="Map" width="100%" height="100%" style="border:0; filter: grayscale(20%);"
+              src="https://www.openstreetmap.org/export/embed.html?bbox=31.232%2C30.041%2C31.243%2C30.050&layer=mapnik" loading="lazy"></iframe>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <h3>Send us a message</h3>
+        <form id="contactForm" class="card" style="padding:1rem;">
+          <div class="row">
+            <div class="field">
+              <label for="cname2">Name</label>
+              <input id="cname2" required />
+            </div>
+            <div class="field">
+              <label for="cemail">Email</label>
+              <input id="cemail" type="email" required />
+            </div>
+          </div>
+          <div class="field">
+            <label for="cmsg">Message</label>
+            <textarea id="cmsg" rows="4" required></textarea>
+          </div>
+          <button class="btn" type="submit">Send</button>
+          <p id="contactStatus" class="sub hidden" role="status" aria-live="polite" style="margin-top:.6rem"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="foot">
+        <div>
+          <div class="brand"><span class="logo">🛒</span><strong>NovaMarket</strong></div>
+          <p class="sub">Curated electronics and accessories — demo storefront.</p>
+        </div>
+        <div>
+          <h4>Visit</h4>
+          <p class="sub">500 Demo Ave<br/>Example City</p>
+        </div>
+        <div>
+          <h4>Hours</h4>
+          <p class="sub">Support Mon–Fri 09:00–18:00</p>
+        </div>
+        <div>
+          <h4>Follow</h4>
+          <div style="display:flex; gap:.6rem;">
+            <a href="#" class="tag">Instagram</a>
+            <a href="#" class="tag">Twitter</a>
+            <a href="#" class="tag">YouTube</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="subfoot">
+        <span>© <span id="year"></span> NovaMarket. All rights reserved.</span>
+        <span><a href="#home">Back to top ↑</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Cart Drawer -->
+  <aside id="cartDrawer" class="drawer" aria-hidden="true" aria-labelledby="cartTitle" role="dialog">
+    <div class="backdrop" data-close></div>
+    <div class="panel">
+      <div style="display:flex; align-items:center; justify-content:space-between; padding:1rem; border-bottom:1px solid var(--muted);">
+        <h3 id="cartTitle" style="margin:0">Your Cart</h3>
+        <a href="#menu"><button class="btn secondary" data-close>Close</button></a>
+      </div>
+      <div class="cart-items" id="cartItems"></div>
+      <div style="padding:1rem; border-top:1px solid var(--muted); display:grid; gap:.6rem;">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <strong>Subtotal</strong>
+          <strong id="cartTotal">$0.00</strong>
+        </div>
+        <button class="btn" id="checkoutBtn">Checkout (demo)</button>
+        <p id="checkoutStatus" class="sub"></p>
+      </div>
+    </div>
+  </aside>
+
+<script src="main.js"></script>
+</body>
+</html>
